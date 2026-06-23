@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Eternal Love</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+    body { font-family: 'Playfair Display', serif; }
+    .heart { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+    .floating-heart { position: absolute; font-size: 2.3rem; animation: float 10s linear infinite; opacity: 0.6; color: #f472b6; }
+    @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-100vh) rotate(360deg); } }
+    .elegant-glow { text-shadow: 0 0 30px rgba(244, 114, 182, 0.5); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 overflow-x-hidden">
+
+  <section class="min-h-screen flex items-center justify-center relative">
+    <div class="absolute inset-0 overflow-hidden" id="hearts"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70"></div>
+    
+    <div class="text-center z-10 px-6 max-w-3xl">
+      <h1 class="text-7xl md:text-8xl font-bold text-pink-300 mb-6 heart elegant-glow">My Eternal Flame</h1>
+      <p class="text-5xl md:text-6xl text-pink-400 mb-10" style="font-family: 'Dancing Script', cursive;">Yulduz</p>
+      <button onclick="startJourney()" 
+              class="border border-pink-400 hover:bg-pink-950 text-pink-300 font-medium py-6 px-16 rounded-full text-2xl transition-all duration-300 hover:scale-105">
+        Begin Our Timeless Story
+      </button>
+    </div>
+  </section>
+
+  <section class="py-24 bg-zinc-900" id="questions-section">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-5xl font-bold text-center mb-6 text-pink-300">Questions from My Heart</h2>
+      <p class="text-center text-xl mb-12 text-zinc-400">Answer with honesty. Your words will reach me directly.</p>
+
+      <form id="loveForm" class="bg-zinc-950 border border-zinc-800 p-12 rounded-3xl shadow-2xl">
+        <div class="space-y-12">
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">1. What is your favorite memory of us?</label>
+            <textarea id="q1" rows="3" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200" required></textarea>
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">2. What do you love most about me?</label>
+            <textarea id="q2" rows="3" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200" required></textarea>
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">3. Where should our next romantic getaway be?</label>
+            <input type="text" id="q3" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200" required>
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">4. How much do you love me today? (1-10)</label>
+            <input type="number" id="q4" min="1" max="10" value="10" 
+                   class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200" required>
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">5. What song reminds you of our love?</label>
+            <input type="text" id="q5" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200">
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">6. One thing I do that makes your heart melt?</label>
+            <textarea id="q6" rows="2" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200" required></textarea>
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">7. A love note for me...</label>
+            <textarea id="q7" rows="4" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200" required></textarea>
+          </div>
+
+          <div>
+            <label class="block text-lg text-pink-400 mb-3">8. What future do you dream for us?</label>
+            <textarea id="q8" rows="3" class="w-full p-5 bg-zinc-900 border border-zinc-700 rounded-2xl focus:border-pink-400 outline-none text-zinc-200"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" 
+                class="mt-10 w-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-medium py-7 text-2xl rounded-3xl transition-all duration-300">
+          Send My Answers to You 💌
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="py-24 bg-black">
+    <div class="max-w-2xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-10 text-pink-300">My Letter to You</h2>
+      <div class="italic text-xl leading-relaxed bg-zinc-950 border border-zinc-800 p-12 rounded-3xl">
+        My dearest Yulduz,<br><br>
+        In this dark world, you are my brightest light. Every moment with you is timeless. 
+        I am endlessly grateful that you chose me.<br><br>
+        Forever yours,<br>
+        Dilruz(husband) ❤️
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-20 bg-zinc-950 text-center border-t border-zinc-800">
+    <div class="max-w-md mx-auto px-6">
+      <button onclick="confettiBurst()" 
+              class="border border-pink-400 text-pink-300 hover:bg-zinc-900 font-medium py-5 px-12 rounded-full text-xl transition">
+        Ignite the Love ✨
+      </button>
+    </div>
+    <p class="mt-16 text-xs text-zinc-500">Made with deep love by your husband</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = ['❤️','💖','💘','💞','🖤'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 8 + 9) + 's';
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 22000);
+    }
+    setInterval(createFloatingHeart, 320);
+
+    function startJourney() {
+      document.getElementById('questions-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function confettiBurst() {
+      confetti({ particleCount: 250, spread: 80, colors: ['#f472b6', '#db2777', '#9f1239'] });
+    }
+
+    // TELEGRAM BOT INTEGRATION
+    const form = document.getElementById('loveForm');
+    const TELEGRAM_BOT_TOKEN = '8359047060:AAHWYzF7ziXh-Cj4vPs5co-4CZj-tR-ICno'; 
+    const TELEGRAM_CHAT_ID = '6854632425'; 
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Formulate the message text
+      const text = `❤️ *New answers received from Yulduz:* \n\n` +
+                   `1. Favorite memory: ${document.getElementById('q1').value}\n` +
+                   `2. What they love most: ${document.getElementById('q2').value}\n` +
+                   `3. Next romantic getaway: ${document.getElementById('q3').value}\n` +
+                   `4. Love score: ${document.getElementById('q4').value}/10\n` +
+                   `5. Special song: ${document.getElementById('q5').value || 'Not specified'}\n` +
+                   `6. Heart melting gesture: ${document.getElementById('q6').value}\n` +
+                   `7. Love note: ${document.getElementById('q7').value}\n` +
+                   `8. Future dreams: ${document.getElementById('q8').value || 'Not specified'}`;
+
+      // Send Request to Telegram API
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text,
+          parse_mode: 'Markdown'
+        })
+      })
+      .then(response => {
+        if(response.ok) {
+          alert("❤️ Your answers have been sent to me. I can't wait to read them.");
+          form.reset();
+        } else {
+          alert("An error occurred while sending your answers.");
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert("Network connection error. Please try again.");
+      });
+    });
+  </script>
+</body>
+</html>
